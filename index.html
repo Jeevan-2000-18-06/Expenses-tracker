@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h2>Expense Tracker</h2>
+
+<div id="role-selection">
+  <p>Are you an admin or team member?</p>
+  <button id="admin-btn">Admin</button>
+  <button id="member-btn">Team Member</button>
+</div>
+
+<div id="admin-login" class="hidden">
+  <p>Enter Admin Password:</p>
+  <input type="password" id="admin-password">
+  <button id="verify-admin-btn">Login</button>
+</div>
+
+<div id="app" class="hidden">
+  <form id="expense-form">
+    <input type="date" id="date" required>
+    <input type="text" id="purpose" placeholder="Purpose" required>
+    <input type="number" id="amount" placeholder="Amount" required>
+    <input type="text" id="paidBy" placeholder="Paid By" required>
+    <input type="text" id="remarks" placeholder="Remarks">
+    <button type="submit">Add Expense</button>
+  </form>
+
+  <button id="export-csv-btn">Export CSV</button>
+  <button onclick="window.print()">Export PDF</button>
+
+  <table id="expense-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Purpose</th>
+        <th>Amount</th>
+        <th>Paid By</th>
+        <th>Remarks</th>
+        <th class="admin-only">Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h3>Total Today: ₹<span id="daily-total">0</span></h3>
+  <h3>All Total: ₹<span id="total">0</span></h3>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
